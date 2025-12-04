@@ -1,0 +1,220 @@
+/* Reset + box-sizing */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Page background / base body styles */
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f5f5 url("ksrs.png") center/cover no-repeat; /* change path if needed */
+  min-height: 100vh;
+  color: #333;
+}
+    header {
+      background: #2c3e50;
+      color: white;
+      padding: 15px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+    nav a {
+      color: #ecf0f1;
+      text-decoration: none;
+      margin-left: 15px;
+      padding: 6px 10px;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    nav a.active,
+    nav a:hover {
+      background: #34495e;
+    }
+    main {
+      padding: 20px 25px;
+      padding-bottom: 120px; /* ensure footer doesn't overlap */
+    }
+    h2 {
+      color: #333;
+      margin-top: 0;
+    }
+    .card {
+      /* user-requested: transparent card */
+      background-color: rgba(255, 255, 255, 0) !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 20px;
+      border-radius: 8px;
+      /* original padding & rounding retained */
+      margin-bottom: 20px;
+    }
+    .hidden {
+      display: none;
+    }
+    table {
+      background-color: bisque;
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px 10px;
+      text-align: left;
+      font-size: 14px;
+      vertical-align: top;
+    }
+    th {
+      background: #ecf0f1;
+    }
+    input[type=text],
+    input[type=number],
+    select {
+      padding: 7px;
+      width: 250px;
+      max-width: 100%;
+      margin: 4px 0 10px;
+    }
+    button {
+      padding: 7px 14px;
+      border: none;
+      background: #3498db;
+      color: white;
+      cursor: pointer;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    button:hover {
+      background: #2980b9;
+    }
+    .small {
+      font-size: 13px;
+      color: #777;
+    }
+    .two-column {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 800px) {
+      .two-column {
+        grid-template-columns: 1fr;
+      }
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      nav {
+        margin-top: 10px;
+      }
+      nav a {
+        margin-left: 0;
+        margin-right: 10px;
+      }
+    }
+    /* ================================
+        MODERN STICKY FOOTER
+================================ */
+
+.footer {
+  width: 100%;
+  background: linear-gradient(135deg, #243949 0%, #517fa4 100%);
+  color: white;
+  padding: 25px 0;
+  position: fixed;        /* STICKS TO BOTTOM */
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  box-shadow: 0 -3px 10px rgba(0,0,0,0.3);
+}
+
+.footer-container {
+  max-width: 1100px;
+  margin: auto;
+  text-align: center;
+}
+
+.footer-title {
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.footer-social {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Social Buttons Style */
+.social-btn {
+  padding: 8px 16px;
+  color: white;
+  border-radius: 25px;
+  font-size: 14px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.2s ease;
+  display: inline-block;
+}
+
+/* Platform Colors */
+.social-btn.fb { background: #3b5998; }
+.social-btn.ig { background: #e1306c; }
+.social-btn.tg { background: #0088cc; }
+.social-btn.yt { background: #ff0000; }
+.social-btn.wa { background: #25d366; }
+
+/* Hover Glow */
+.social-btn:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(255,255,255,0.2);
+}
+
+/* footer spacing moved into the main rule above */
+
+
+    /* 🔥 Image styling for menu items */
+    .menu-img {
+      display: block;
+      margin-top: 5px;
+      max-width: 100px;
+      height: auto;
+      border-radius: 4px;
+      border: 1px solid #ddd;
+    }
+    .welcome-card {
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(4px);
+}
+
+.welcome-card h1,
+.welcome-card p,
+.welcome-card li {
+    color: #222;
+}
+
+.welcome-card {
+    background: rgba(255, 255, 255, 0); /* FULL transparent */
+    border: none;                      /* remove border */
+    box-shadow: none;                  /* remove shadow */
+}
+
+.card {
+    background-color: rgba(255, 255, 255, 0) !important; /* fully transparent */
+    border: none !important;    /* remove border */
+    box-shadow: none !important; /* remove shadow */
+}
+

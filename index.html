@@ -1,0 +1,607 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KSRS Restaurant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Restaurant Management System</h1>
+  <nav>
+    <a href="#" data-page="home" class="active">Home</a>
+    <a href="#" data-page="menu">View Menu</a>
+    <a href="#" data-page="add-menu">Add Menu Item</a>
+    <a href="#" data-page="new-order">New Order</a>
+    <a href="#" data-page="orders">View Orders</a>
+    <a href="#" data-page="orders-by-date">Orders by Date</a>
+  </nav>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section id="page-home" class="card">
+    <h2><b>Welcome</b></h2>
+    <p><b>KSRS Restaurant</b></p>
+    <ul>
+      <li>View and manage <b>Menu Items</b></li>
+      <li>Create <b>Customer Orders</b></li>
+      <li>View <b>Order Summary & Totals</b></li>
+    </ul>
+  </section>
+  <!-- footer moved to bottom of main so it doesn't interrupt sections -->
+
+
+  <!-- MENU LIST -->
+  <section id="page-menu" class="card hidden">
+    <h2>Menu Items</h2>
+    <p class="small">These are stored in memory here; in your real project they will come from the database.</p>
+    <table id="menu-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name & Image</th>
+          <th>Category</th>
+          <th>Price (₹)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- filled by JS -->
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ADD MENU ITEM -->
+  <section id="page-add-menu" class="card hidden">
+    <h2>Add Menu Item</h2>
+    <form id="add-menu-form">
+      <label>Item Name<br>
+        <input type="text" id="menu-name" required />
+      </label><br>
+      <label>Category<br>
+        <input type="text" id="menu-category" placeholder="Starter / Main Course / Dessert" />
+      </label><br>
+      <label>Price (₹)<br>
+        <input type="number" id="menu-price" step="0.01" min="0" required />
+      </label><br>
+      <label>Image URL / Path<br>
+        <input type="text" id="menu-img" placeholder="e.g. images/paneer.jpg" />
+      </label><br><br>
+      <button type="submit">Save Item</button>
+    </form>
+    <p class="small" style="margin-top:10px;">
+      In backend version, this form will send data to server (e.g., <code>add_menu_item.php</code>) using POST.
+    </p>
+  </section>
+
+  <!-- NEW ORDER -->
+  <section id="page-new-order" class="card hidden">
+    <h2>Create New Order</h2>
+    <div class="two-column">
+      <div>
+        <h3>Customer Details</h3>
+        <form id="new-order-form">
+          <label>Customer Name<br>
+            <input type="text" id="customer-name" required />
+          </label><br>
+          <label>Phone<br>
+            <input type="text" id="customer-phone" />
+          </label><br>
+          <label>Table<br>
+            <select id="table-select" required>
+              <option value="">--Select Table--</option>
+            </select>
+          </label><br><br>
+
+          <h3>Order Items</h3>
+          <p class="small">Enter quantity for each item you want to order.</p>
+          <table id="order-menu-table">
+            <thead>
+              <tr>
+                <th>Item & Image</th>
+                <th>Category</th>
+                <th>Price (₹)</th>
+                <th>Qty</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- filled by JS -->
+            </tbody>
+          </table>
+          <br>
+          <button type="submit">Save Order</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW ORDERS -->
+  <section id="page-orders" class="card hidden">
+    <h2>Orders</h2>
+    <p class="small">
+      These orders are stored only in browser memory here. In your DBMS project, you will fetch them from MySQL.
+    </p>
+    <table id="orders-table">
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Date/Time</th>
+          <th>Customer</th>
+          <th>Phone</th>
+          <th>Table</th>
+          <th>Total (₹)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- filled by JS -->
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ORDERS BY DATE -->
+  <section id="page-orders-by-date" class="card hidden">
+    <h2>Orders by Date</h2>
+    <p class="small">Select a date to view all orders placed on that day.</p>
+    <label><b>Select Date:</b><br>
+      <input type="date" id="filter-date" />
+    </label><br><br>
+    <table id="orders-by-date-table">
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Date/Time</th>
+          <th>Customer</th>
+          <th>Phone</th>
+          <th>Table</th>
+          <th>Total (₹)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- filled by JS -->
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<!-- moved footer (keeps page layout consistent and avoids interrupting main content) -->
+<footer class="footer">
+  <div class="footer-container">
+    <p class="footer-title">Connect With Us</p>
+
+    <div class="footer-social">
+      <a href="https://www.facebook.com/BuzzFeedFood/" class="social-btn fb">Facebook</a>
+      <a href="https://www.instagram.com/ig_foodlink/" target="_blank" class="social-btn ig">Instagram</a>
+      <a href="https://t.me/cookingandcooking" target="_blank" class="social-btn tg">Telegram</a>
+      <a href="https://www.youtube.com/@FoodFeed" target="_blank" class="social-btn yt">YouTube</a>
+      <a href="https://www.wati.io/en/blog/whatsapp-for-restaurants/" target="_blank" class="social-btn wa">WhatsApp</a>
+      <br><pre><p> --Developed by IT Dept
+                    Koushik,Shiva,Sannihitha,Raghavendar</p></pre>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // -----------------------------
+  // SIMPLE DATA MODELS (FRONTEND)
+  // -----------------------------
+
+  // sample menu items with images
+  let menuItems = [
+    { id: 1, name: "Paneer Butter Masala", category: "Main Course", price: 220, img: "pani.png" },
+    { id: 2, name: "Butter Naan",          category: "Bread",       price: 40,  img: "nonn.png" },
+    { id: 3, name: "Veg Manchurian",       category: "Starter",     price: 180, img: "mancu.png" },
+    { id: 4, name: "Gulab Jamun",          category: "Dessert",     price: 90,  img: "gulab.png" },
+    { id: 5, name: "Chicken handi",          category: "Non-Veg",     price: 230,  img: "chi.png" }
+  ];
+
+  // sample tables
+  let tables = [
+    { id: 1, capacity: 4, status: "Free" },
+    { id: 2, capacity: 2, status: "Free" },
+    { id: 3, capacity: 6, status: "Free" }
+  ];
+
+  // orders array with sample data
+  let orders = [
+    {
+      id: 1,
+      datetime: "12/1/2025, 12:30:00 PM",
+      customerName: "Rajesh Kumar",
+      customerPhone: "9876543210",
+      tableId: 1,
+      items: [{ itemId: 1, name: "Paneer Butter Masala", qty: 2, price: 220, lineTotal: 440 }, { itemId: 2, name: "Butter Naan", qty: 3, price: 40, lineTotal: 120 }],
+      total: 560
+    },
+    {
+      id: 2,
+      datetime: "12/1/2025, 1:45:00 PM",
+      customerName: "Priya Singh",
+      customerPhone: "9123456789",
+      tableId: 2,
+      items: [{ itemId: 3, name: "Veg Manchurian", qty: 1, price: 180, lineTotal: 180 }, { itemId: 4, name: "Gulab Jamun", qty: 2, price: 90, lineTotal: 180 }],
+      total: 360
+    },
+    {
+      id: 3,
+      datetime: "12/2/2025, 7:15:00 PM",
+      customerName: "Arjun Patel",
+      customerPhone: "9098765432",
+      tableId: 3,
+      items: [{ itemId: 5, name: "Chicken handi", qty: 1, price: 230, lineTotal: 230 }, { itemId: 1, name: "Paneer Butter Masala", qty: 1, price: 220, lineTotal: 220 }],
+      total: 450
+    },
+    {
+      id: 4,
+      datetime: "12/2/2025, 8:30:00 PM",
+      customerName: "Sneha Reddy",
+      customerPhone: "8765432109",
+      tableId: 1,
+      items: [{ itemId: 2, name: "Butter Naan", qty: 2, price: 40, lineTotal: 80 }, { itemId: 4, name: "Gulab Jamun", qty: 1, price: 90, lineTotal: 90 }],
+      total: 170
+    },
+    {
+      id: 5,
+      datetime: "12/3/2025, 12:00:00 PM",
+      customerName: "Vikram Sharma",
+      customerPhone: "7654321098",
+      tableId: 2,
+      items: [{ itemId: 3, name: "Veg Manchurian", qty: 2, price: 180, lineTotal: 360 }, { itemId: 5, name: "Chicken handi", qty: 1, price: 230, lineTotal: 230 }],
+      total: 590
+    }
+  ];
+  let nextOrderId = 6;
+
+  // API helper functions — if your PHP server is running these will be used.
+  async function apiGet(path) {
+    try {
+      const res = await fetch('api/' + path, {cache: 'no-store'});
+      if (!res.ok) throw new Error(res.status + ' ' + res.statusText);
+      const json = await res.json();
+      if (!json.success) throw new Error(json.error || 'API returned no success');
+      return json;
+    } catch (err) {
+      console.warn('API GET failed:', path, err.message);
+      return null;
+    }
+  }
+
+  async function apiPost(path, data) {
+    try {
+      const res = await fetch('api/' + path, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      if (!res.ok) throw new Error(res.status + ' ' + res.statusText);
+      const json = await res.json();
+      if (!json.success) throw new Error(json.error || 'API returned no success');
+      return json;
+    } catch (err) {
+      console.warn('API POST failed:', path, err.message);
+      return null;
+    }
+  }
+
+  // try to fetch server-side data. If it fails we keep the fallback arrays above.
+  (async function tryLoadServerData() {
+    const menuResp = await apiGet('get_menu.php');
+    if (menuResp && Array.isArray(menuResp.menu)) {
+      menuItems = menuResp.menu.map(it => ({ id: it.id, name: it.name, category: it.category, price: parseFloat(it.price), img: it.img || '' }));
+    }
+
+    const tablesResp = await apiGet('get_tables.php');
+    if (tablesResp && Array.isArray(tablesResp.tables)) {
+      tables = tablesResp.tables.map(t => ({ id: t.id, capacity: t.capacity, status: t.status }));
+    }
+
+    // if server-side data arrived, re-render menu if we're on that page
+    const currentActive = document.querySelector('nav a.active')?.getAttribute('data-page');
+    if (currentActive === 'menu') renderMenuTable();
+  })();
+
+  // -----------------------------
+  // PAGE NAVIGATION
+  // -----------------------------
+
+  const navLinks = document.querySelectorAll("nav a");
+  const sections = document.querySelectorAll("main section");
+
+  navLinks.forEach(link => {
+    link.addEventListener("click", e => {
+      e.preventDefault();
+      const page = link.getAttribute("data-page");
+      showPage(page);
+    });
+  });
+
+  function showPage(pageName) {
+    // nav active state
+    navLinks.forEach(link => {
+      link.classList.toggle("active", link.getAttribute("data-page") === pageName);
+    });
+    // sections
+    sections.forEach(sec => {
+      sec.classList.add("hidden");
+    });
+    const pageId = "page-" + pageName;
+    const activeSection = document.getElementById(pageId);
+    if (activeSection) activeSection.classList.remove("hidden");
+
+    if (pageName === "menu") renderMenuTable();
+    if (pageName === "new-order") {
+      renderTableSelect();
+      renderOrderMenuTable();
+    }
+    if (pageName === "orders") renderOrdersTable();
+    if (pageName === "orders-by-date") renderOrdersByDatePage();
+  }
+
+  // -----------------------------
+  // RENDER FUNCTIONS
+  // -----------------------------
+
+  function renderMenuTable() {
+    const tbody = document.querySelector("#menu-table tbody");
+    tbody.innerHTML = "";
+    menuItems.forEach((item, index) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${index + 1}</td>
+        <td>
+          ${item.name}
+          ${item.img ? `<img src="${item.img}" alt="${item.name}" class="menu-img">` : ""}
+        </td>
+        <td>${item.category}</td>
+        <td>${item.price.toFixed(2)}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function renderTableSelect() {
+    const select = document.getElementById("table-select");
+    select.innerHTML = `<option value="">--Select Table--</option>`;
+    tables.forEach(t => {
+      if (t.status === "Free") {
+        const opt = document.createElement("option");
+        opt.value = t.id;
+        opt.textContent = `Table ${t.id} (Capacity: ${t.capacity})`;
+        select.appendChild(opt);
+      }
+    });
+  }
+
+  function renderOrderMenuTable() {
+    const tbody = document.querySelector("#order-menu-table tbody");
+    tbody.innerHTML = "";
+    menuItems.forEach(item => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>
+          ${item.name}
+          ${item.img ? `<img src="${item.img}" alt="${item.name}" class="menu-img">` : ""}
+        </td>
+        <td>${item.category}</td>
+        <td>${item.price.toFixed(2)}</td>
+        <td><input type="number" min="0" data-item-id="${item.id}" style="width:60px;"></td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function renderOrdersTable() {
+    const tbody = document.querySelector("#orders-table tbody");
+    tbody.innerHTML = "";
+
+    // try server first
+    (async () => {
+      const r = await apiGet('get_orders.php');
+      const list = r && r.orders ? r.orders : orders;
+      list.forEach(order => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${order.id}</td>
+        <td>${order.datetime}</td>
+        <td>${order.customerName}</td>
+        <td>${order.customerPhone}</td>
+        <td>${order.tableId}</td>
+        <td>${Number(order.total || 0).toFixed(2)}</td>
+      `;
+        tbody.appendChild(tr);
+      });
+    })();
+  }
+
+  function renderOrdersByDatePage() {
+    const dateInput = document.getElementById("filter-date");
+    const tbody = document.querySelector("#orders-by-date-table tbody");
+    
+    // Set today's date as default
+    const today = new Date().toISOString().split('T')[0];
+    if (!dateInput.value) dateInput.value = today;
+    
+    filterOrdersByDate();
+    
+    // Add event listener for date change
+    dateInput.addEventListener("change", filterOrdersByDate);
+  }
+
+  function filterOrdersByDate() {
+    const dateInput = document.getElementById("filter-date");
+    const selectedDate = dateInput.value;
+    const tbody = document.querySelector("#orders-by-date-table tbody");
+    tbody.innerHTML = "";
+    
+    if (!selectedDate) {
+      tbody.innerHTML = "<tr><td colspan='6' style='text-align:center;'>Please select a date</td></tr>";
+      return;
+    }
+    
+    // Parse selected date to MM/DD/YYYY format
+    const dateObj = new Date(selectedDate);
+    const selectedDateStr = (dateObj.getMonth() + 1) + "/" + dateObj.getDate() + "/" + dateObj.getFullYear();
+    
+    // Filter orders by date
+    const filteredOrders = orders.filter(order => {
+      const orderDate = order.datetime.split(",")[0]; // Extract "12/1/2025" from "12/1/2025, 12:30:00 PM"
+      return orderDate === selectedDateStr;
+    });
+    
+    if (filteredOrders.length === 0) {
+      tbody.innerHTML = "<tr><td colspan='6' style='text-align:center; color:#999;'>No orders found for this date</td></tr>";
+      return;
+    }
+    
+    // Display filtered orders
+    filteredOrders.forEach(order => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${order.id}</td>
+        <td>${order.datetime}</td>
+        <td>${order.customerName}</td>
+        <td>${order.customerPhone}</td>
+        <td>${order.tableId}</td>
+        <td>${Number(order.total || 0).toFixed(2)}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  // -----------------------------
+  // ADD MENU ITEM (FRONTEND)
+  // -----------------------------
+
+  document.getElementById("add-menu-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const name = document.getElementById("menu-name").value.trim();
+    const cat  = document.getElementById("menu-category").value.trim() || "Other";
+    const priceVal = parseFloat(document.getElementById("menu-price").value);
+    const imgPath  = document.getElementById("menu-img").value.trim(); // new
+
+    if (!name || isNaN(priceVal)) {
+      alert("Please enter valid name and price.");
+      return;
+    }
+
+    const newId = menuItems.length ? menuItems[menuItems.length - 1].id + 1 : 1;
+
+    (async () => {
+      // prefer server-side insert — if API works we'll use the server row, otherwise fallback to client-only
+      const payload = { name, category: cat, price: priceVal, img: imgPath };
+      const resp = await apiPost('add_menu_item.php', payload);
+      if (resp && resp.item) {
+        menuItems.push({ id: resp.item.id, name: resp.item.name, category: resp.item.category, price: parseFloat(resp.item.price), img: '' });
+      } else {
+        // fallback: keep local only
+        menuItems.push({ id: newId, name: name, category: cat, price: priceVal, img: imgPath || '' });
+      }
+
+      // reset & go to menu page
+      e.target.reset();
+      alert('Menu item added (frontend). For DB version, save to database using backend code.');
+      showPage('menu');
+    })();
+  });
+
+  // -----------------------------
+  // NEW ORDER (FRONTEND)
+  // -----------------------------
+
+  document.getElementById("new-order-form").addEventListener("submit", e => {
+    e.preventDefault();
+
+    const customerName  = document.getElementById("customer-name").value.trim();
+    const customerPhone = document.getElementById("customer-phone").value.trim();
+    const tableId       = parseInt(document.getElementById("table-select").value, 10);
+
+    if (!customerName || !tableId) {
+      alert("Please enter customer name and select a table.");
+      return;
+    }
+
+    // read quantities
+    const qtyInputs = document.querySelectorAll("#order-menu-table input[type=number]");
+    let orderItems = [];
+    let total = 0;
+
+    qtyInputs.forEach(inp => {
+      const qty = parseInt(inp.value, 10);
+      if (!isNaN(qty) && qty > 0) {
+        const id = parseInt(inp.getAttribute("data-item-id"), 10);
+        const item = menuItems.find(m => m.id === id);
+        if (item) {
+          const lineTotal = qty * item.price;
+          orderItems.push({
+            itemId: id,
+            name: item.name,
+            qty: qty,
+            price: item.price,
+            lineTotal: lineTotal
+          });
+          total += lineTotal;
+        }
+      }
+    });
+
+    if (orderItems.length === 0) {
+      alert("Please enter quantity for at least one item.");
+      return;
+    }
+
+    // create order object (we will try server-side first)
+    const now = new Date();
+    const datetimeStr = now.toLocaleString("en-IN");
+
+    const newOrder = {
+      id: nextOrderId++,
+      datetime: datetimeStr,
+      customerName,
+      customerPhone,
+      tableId,
+      items: orderItems,
+      total
+    };
+
+    (async () => {
+      const payload = {
+        customerName,
+        customerPhone,
+        tableId,
+        items: orderItems.map(it => ({ itemId: it.itemId, qty: it.qty }))
+      };
+
+      const resp = await apiPost('create_order.php', payload);
+      if (resp && resp.order_id) {
+        // server created order — use its id
+        newOrder.id = resp.order_id;
+        orders.push(newOrder);
+        // refresh tables from server
+        const tr = await apiGet('get_tables.php');
+        if (tr && Array.isArray(tr.tables)) tables = tr.tables.map(t => ({ id: t.id, capacity: t.capacity, status: t.status }));
+      } else {
+        // fallback — keep client-side
+        orders.push(newOrder);
+        const tableObj = tables.find(t => t.id === tableId);
+        if (tableObj) tableObj.status = "Occupied";
+      }
+
+      // clear form & re-render
+      e.target.reset();
+      renderTableSelect(); // because one table may be now occupied
+
+      alert("Order saved (frontend). In DB project, insert into ORDERS and ORDER_ITEM tables.");
+      showPage("orders");
+    })();
+  });
+
+  // -----------------------------
+  // INITIAL LOAD
+  // -----------------------------
+  showPage("home");
+</script>
+
+</body>
+</html>
